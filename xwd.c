@@ -328,10 +328,14 @@ Window_Dump(Window window, FILE *out)
     dheight = DisplayHeight(dpy, screen);
 
     /* clip to window */
-    if (absx < 0)
-        width += absx, absx = 0;
-    if (absy < 0)
-        height += absy, absy = 0;
+    if (absx < 0) {
+        width += absx;
+        absx = 0;
+    }
+    if (absy < 0) {
+        height += absy;
+        absy = 0;
+    }
     if (absx + width > dwidth)
         width = dwidth - absx;
     if (absy + height > dheight)
