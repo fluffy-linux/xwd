@@ -71,9 +71,8 @@ Get_Display_Name(int *pargc,    /* MODIFIED */
     int argc = *pargc;
     char **pargv = argv + 1;
     char *displayname = NULL;
-    int i;
 
-    for (i = 1; i < argc; i++) {
+    for (int i = 1; i < argc; i++) {
         char *arg = argv[i];
 
         if (!strcmp(arg, "-display") || !strcmp(arg, "-d")) {

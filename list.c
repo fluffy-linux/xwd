@@ -172,12 +172,9 @@ delete_from_list(list_ptr lp, void *item)
 void
 delete_list(list_ptr lp, int free_items)
 {
-    list_ptr del_node;
-    void *item;
-
     while (lp->next) {
-        del_node = lp->next;
-        item = del_node->ptr.item;
+        list_ptr del_node = lp->next;
+        void *item = del_node->ptr.item;
         lp->next = del_node->next;
         free(del_node);
         if (free_items) {
@@ -189,13 +186,9 @@ delete_list(list_ptr lp, int free_items)
 void
 delete_list_destroying(list_ptr lp, void destructor(void *item))
 {
-    list_ptr del_node;
-
-    void *item;
-
     while (lp->next) {
-        del_node = lp->next;
-        item = del_node->ptr.item;
+        list_ptr del_node = lp->next;
+        void *item = del_node->ptr.item;
         lp->next = del_node->next;
         free(del_node);
         if (destructor) {

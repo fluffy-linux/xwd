@@ -654,11 +654,10 @@ Get_XColors(XWindowAttributes *win_info, XColor **colors)
 void
 _swapshort(register char *bp, register unsigned n)
 {
-    register char c;
-    register char *ep = bp + n;
+    char *ep = bp + n;
 
     while (bp < ep) {
-        c = *bp;
+        char c = *bp;
         *bp = *(bp + 1);
         bp++;
         *bp++ = c;
@@ -668,11 +667,10 @@ _swapshort(register char *bp, register unsigned n)
 void
 _swaplong(register char *bp, register unsigned n)
 {
-    register char c;
-    register char *ep = bp + n;
+    char *ep = bp + n;
 
     while (bp < ep) {
-        c = bp[3];
+        char c = bp[3];
         bp[3] = bp[0];
         bp[0] = c;
         c = bp[2];
