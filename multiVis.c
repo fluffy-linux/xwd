@@ -104,18 +104,6 @@ typedef struct {
 #define GREEN_SHIFT       8
 #define BLUE_SHIFT        0
 
-/*
-extern list_ptr	new_list();
-extern list_ptr	dup_list_head();
-extern void *	first_in_list();
-extern void *	next_in_list();
-extern int	add_to_list();
-extern void	zero_list();
-extern void	delete_list();
-extern void	delete_list_destroying();
-extern unsigned int list_length();
-*/
-
 /* Prototype Declarations for Static Functions */
 static void QueryColorMap(Display *, Colormap, Visual *,
                           XColor **, int *, int *, int *);
