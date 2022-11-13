@@ -236,7 +236,7 @@ Get24bitDirectColors(XColor **colors)
     int i, ncolors = 256;
     XColor *tcol;
 
-    *colors = tcol = (XColor *) malloc(sizeof(XColor) * ncolors);
+    *colors = tcol = malloc(sizeof(XColor) * ncolors);
 
     for (i = 0; i < ncolors; i++) {
         tcol[i].pixel = i << 16 | i << 8 | i;
@@ -597,7 +597,7 @@ ReadColors(Visual *vis, Colormap cmap, XColor **colors)
 
     ncolors = vis->map_entries;
 
-    if (!(*colors = (XColor *) malloc(sizeof(XColor) * ncolors)))
+    if (!(*colors = malloc(sizeof(XColor) * ncolors)))
         Fatal_Error("Out of memory!");
 
     if (vis->class == DirectColor || vis->class == TrueColor) {

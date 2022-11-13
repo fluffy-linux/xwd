@@ -63,7 +63,7 @@ add_to_list(list_ptr lp, void *item)
     while (lp->next) {
         lp = lp->next;
     }
-    if ((lp->next = (list_ptr) malloc(sizeof(list_item))) == NULL) {
+    if ((lp->next = malloc(sizeof(list_item))) == NULL) {
 
         return 0;
     }
@@ -83,7 +83,7 @@ new_list(void)
 {
     list_ptr lp;
 
-    if ((lp = (list_ptr) malloc(sizeof(list_item)))) {
+    if ((lp = malloc(sizeof(list_item)))) {
         lp->next = NULL;
         lp->ptr.item = NULL;
     }
@@ -106,7 +106,7 @@ dup_list_head(list_ptr lp, int start_at_curr)
 {
     list_ptr new_listp;
 
-    if ((new_listp = (list_ptr) malloc(sizeof(list_item))) == NULL) {
+    if ((new_listp = malloc(sizeof(list_item))) == NULL) {
 
         return (list_ptr) NULL;
     }

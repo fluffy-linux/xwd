@@ -747,8 +747,7 @@ make_region_list(Display *disp, Window win, XRectangle *bbox,
             src_in_image(base_src, numImageVisuals, pImageVisuals)) {
             /* find a window whose visual hasn't been put in list yet */
             if (!src_in_region_list(base_src, image_regions)) {
-                if (!(new_reg = (image_region_type *)
-                      malloc(sizeof(image_region_type)))) {
+                if (!(new_reg = malloc(sizeof(image_region_type)))) {
                     return (list_ptr) NULL;
                 }
                 count++;
@@ -796,7 +795,7 @@ make_region_list(Display *disp, Window win, XRectangle *bbox,
                 }
                 else {
                     XDestroyRegion(new_reg->visible_region);
-                    free((void *) new_reg);
+                    free(new_reg);
                 }
             }
         }
@@ -815,7 +814,7 @@ static void
 destroy_image_region(image_region_type *image_region)
 {
     XDestroyRegion(image_region->visible_region);
-    free((void *) image_region);
+    free(image_region);
 }
 
 /** ------------------------------------------------------------------------
@@ -899,7 +898,7 @@ add_window_to_list(list_ptr image_wins, Window w,
 {
     image_win_type *new_src;
 
-    if ((new_src = (image_win_type *) malloc(sizeof(image_win_type))) == NULL)
+    if ((new_src = malloc(sizeof(image_win_type))) == NULL)
         return;
 
     new_src->win = w;
@@ -1075,7 +1074,7 @@ GetXVisualInfo(   /* Which X server (aka "display"). */
     /* Process the pVisuals array. */
     *numImageVisuals = 0;
     nImageVisualsAlloced = 1;
-    pIVis = *pImageVisuals = (XVisualInfo **) malloc(sizeof(XVisualInfo *));
+    pIVis = *pImageVisuals = malloc(sizeof(XVisualInfo *));
     while (--nVisuals >= 0) {
         nOVisuals = *numOverlayVisuals;
         pOVis = *pOverlayVisuals;
