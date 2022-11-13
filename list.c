@@ -117,6 +117,7 @@ dup_list_head(list_ptr lp, int start_at_curr)
 }
 
 
+#ifdef BUILD_UNUSED
 /** ------------------------------------------------------------------------
 	Returns the number of items in the list.
     -------------------------------------------------------------------- **/
@@ -161,6 +162,7 @@ delete_from_list(list_ptr lp, void *item)
 
     return NULL;
 }
+#endif /* BUILD_UNUSED */
 
 
 /** ------------------------------------------------------------------------
@@ -235,8 +237,10 @@ next_in_list(list_ptr lp)
     return lp->ptr.curr ? lp->ptr.curr->ptr.item : NULL;
 }
 
+#ifdef BUILD_UNUSED
 int
 list_is_empty(list_ptr lp)
 {
     return (lp == NULL || lp->next == NULL);
 }
+#endif  /* BUILD_UNUSED */
