@@ -77,7 +77,7 @@ Get_Display_Name(int *pargc,    /* MODIFIED */
 
         if (!strcmp(arg, "-display") || !strcmp(arg, "-d")) {
             if (++i >= argc)
-                usage("-display requires an argument");
+                usage("-display requires an argument", EXIT_FAILURE);
 
             displayname = argv[i];
             *pargc -= 2;
@@ -184,7 +184,8 @@ Select_Window_Args(int *rargc, char **argv)
 
 #define OPTION argv[0]
 #define NXTOPTP ++argv, --argc>0
-#define NXTOPT(arg) if (++argv, --argc==0) usage(arg " requires an argument")
+#define NXTOPT(arg) if (++argv, --argc==0) \
+        usage(arg " requires an argument", EXIT_FAILURE)
 #define COPYOPT nargv++[0]=OPTION, nargc++
 
     while (NXTOPTP) {
