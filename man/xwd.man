@@ -22,7 +22,7 @@
 .\" other dealings in this Software without prior written authorization
 .\" from The Open Group.
 .\"
-.TH XWD 1 __xorgversion__
+.TH XWD 1 2025-04-12 __xorgversion__
 .SH NAME
 xwd - dump an image of an X window
 .SH SYNOPSIS
@@ -32,7 +32,6 @@ xwd - dump an image of an X window
     [\fB\-display\fP \fIhost:dpy\fP] [\fB\-version\fP]
 .fi
 .SH DESCRIPTION
-.PP
 .B Xwd
 is an X Window System window dumping utility.
 .B Xwd
@@ -43,71 +42,59 @@ The target window is selected by clicking the pointer in the desired window.
 The keyboard bell is rung once at the beginning of the dump and twice when
 the dump is completed.
 .SH OPTIONS
-.PP
 .TP 8
 .B "\-debug"
 Enable debug mode.
-.PP
 .TP 8
 .B "\-d, \-display \fIhost:dpy\fP"
 This argument allows you to specify the server to connect to; see
 .BR X (__miscmansuffix__).
-.PP
 .TP 8
 .B "\-help"
 Print out the \[lq]Usage:\[rq] command syntax summary.
-.PP
 .TP 8
 .B "\-nobdrs"
 This argument specifies that the window dump should not include the
 pixels that compose the X window border.
 This is useful in situations where you may wish to include the
 window contents in a document as an illustration.
-.PP
 .TP 8
 .B "\-out \fIfile\fP"
 This argument allows the user to explicitly specify the output
 file on the command line.
 The default is to output to standard out.
-.PP
 .TP 8
 .B "\-xy"
 This option applies to color displays only.
-It selects \[lq]XY\[rq] format dumping instead of the default \[lq]Z\[rq] format.
-.PP
+It selects \[lq]XY\[rq] format dumping instead of
+the default \[lq]Z\[rq] format.
 .TP 8
 .B "\-add \fIvalue\fP"
 This option specifies a signed value to be added to every pixel.
-.PP
 .TP 8
 .B "\-frame"
 This option indicates that the window manager frame should be included when
 manually selecting a window.
-.PP
 .TP 8
 .B "\-root"
 This option indicates that the root window
 should be selected for the window dump,
 without requiring the user to select a window with the pointer.
-.PP
 .TP 8
 .B "\-id \fIwdid\fP"
 This option indicates that the window with the specified resource id
 should be selected for the window dump,
 without requiring the user to select a window with the pointer.
-.PP
 .TP 8
 .B "\-name \fIwdname\fP"
 This option indicates that the window with the specified WM_NAME property
 should be selected for the window dump,
 without requiring the user to select a window with the pointer.
-.PP
 .TP 8
 .B "\-icmap"
 Normally the colormap of the chosen window is used to obtain RGB values.
 This option forces the first installed colormap of the screen to be used
 instead.
-.PP
 .TP 8
 .B "\-screen"
 This option indicates that the GetImage request used to obtain the image
@@ -116,24 +103,20 @@ rather than directly on the specified window.
 In this way, you can obtain pieces of other windows that overlap
 the specified window, and more importantly, you can capture menus or other
 popups that are independent windows but appear over the specified window.
-.PP
 .TP 8
 .B "\-silent"
 Operate silently, i.e., don't ring any bells before and after dumping
 the window.
-.PP
 .TP 8
 .B "\-version"
 This option indicates that
 .B xwd
 should print its version information and exit.
 .SH ENVIRONMENT
-.PP
 .TP 8
 .B DISPLAY
 To get default host and display number.
 .SH FILES
-.PP
 .TP 8
 .B XWDFile.h
 X Window Dump File format definition file.
